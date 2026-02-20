@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
 /* ===============================
-   Linseed Theme Tokens
+   Linseed Dark Institutional Theme
 ================================= */
 :root {
-  --linseed-bg: #f4f1ea;
-  --linseed-ink: #0f3f44;
+  --linseed-bg: #0f3f44;        /* old text color becomes background */
+  --linseed-ink: #ffffff;       /* text becomes white */
 
-  --linseed-ink-soft: color-mix(in oklab, var(--linseed-ink), transparent 18%);
-  --linseed-ink-muted: color-mix(in oklab, var(--linseed-ink), transparent 40%);
+  --linseed-ink-soft: rgba(255,255,255,0.82);
+  --linseed-ink-muted: rgba(255,255,255,0.6);
 }
 
-/* ===============================
-   Base
-================================= */
+/* Base */
 html {
-  scroll-behavior: smooth; /* smooth anchor navigation */
+  scroll-behavior: smooth;
 }
 
 body {
@@ -24,58 +22,49 @@ body {
   color: var(--linseed-ink);
 }
 
-/* Prevent anchor jump hiding content */
+/* Prevent anchor jump clipping */
 :target {
   scroll-margin-top: 24px;
 }
 
-/* Editorial serif for hero */
+/* Editorial serif headline */
 .linseed-serif {
   font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 /* ===============================
-   A1 Living Grain (Ultra subtle)
-   FIXED POSITION = no scroll trap
+   Living Grain (Adjusted for dark)
 ================================= */
 .linseed-grain {
   position: fixed;
   inset: -40%;
-  opacity: 0.045;
+  opacity: 0.035;
   pointer-events: none;
   z-index: 0;
 
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  mix-blend-mode: multiply;
+  mix-blend-mode: overlay;
 
-  animation: linseed-grain-drift 14s linear infinite;
+  animation: linseed-grain-drift 16s linear infinite;
 }
 
 @keyframes linseed-grain-drift {
-  0% {
-    transform: translate3d(-2%, -2%, 0);
-  }
-  100% {
-    transform: translate3d(2%, 2%, 0);
-  }
+  0% { transform: translate3d(-2%, -2%, 0); }
+  100% { transform: translate3d(2%, 2%, 0); }
 }
 
-/* ===============================
-   Soft vignette depth layer
-================================= */
+/* Soft depth glow instead of vignette */
 .linseed-vignette {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
 
-  background: radial-gradient(
-    1200px 800px at 20% 10%,
-    transparent 0%,
-    transparent 55%,
-    rgba(0, 0, 0, 0.06) 100%
-  );
-
-  opacity: 0.22;
+  background:
+    radial-gradient(
+      900px 600px at 20% 10%,
+      rgba(255,255,255,0.06),
+      transparent 60%
+    );
 }
